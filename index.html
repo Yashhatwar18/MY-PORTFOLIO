@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Hatwar | IIoT Engineering Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    section {
+      padding: 4.5rem 0 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 5.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 0.98rem;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Progress bar for C Programming */
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 40%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* Contact Box */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .toast {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      min-height: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      nav a {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Yash<span>.</span></a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#learning">Skills & Focus</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">
+        <span class="dot"></span>
+        1st-Year IIoT Engineering Student • SVPCET
+      </div>
+      <h1>Hi, I'm Yash Hatwar.</h1>
+      <p class="subtitle">
+        Starting my engineering journey from the ground up in Industrial Internet of Things (IIoT). Currently building strong fundamentals in C programming, web deployment, and modern technical tools.
+      </p>
+      <div class="cta-group">
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="https://github.com/Yashhatwar18" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile ↗</a>
+      </div>
+    </section>
+
+    <!-- About & Education -->
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-desc">Where I am right now and what I am building toward.</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">Education</span>
+          <h3>B.Tech in Industrial IoT (IIoT)</h3>
+          <p>
+            <strong>St. Vincent Pallotti College of Engineering &amp; Technology (SVPCET)</strong><br />
+            1st-Year Undergraduate Student • Exploring smart sensors, connected systems, and core computer science.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Beginning From Scratch</span>
+          <h3>Learning by Building</h3>
+          <p>
+            Coming in with zero prior coding background, I am focused on mastering logic, clean problem-solving, and shipping real projects step by step—starting with this live portfolio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Skills -->
+    <section id="learning">
+      <h2 class="section-title">Current Skills &amp; Learning</h2>
+      <p class="section-desc">Technologies and tools I am actively practicing right now.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="skill-header">
+            <h3>C Programming</h3>
+            <span class="card-tag" style="margin:0;">Active Focus</span>
+          </div>
+          <p>
+            Learning core programming foundations: variables, loops, functions, arrays, pointers, and structured problem-solving.
+          </p>
+          <div class="progress-track" title="Foundation in progress">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">Web &amp; Developer Tools</span>
+          <h3>Git, GitHub &amp; Vercel</h3>
+          <p>
+            Managing repositories, version control workflows, basic HTML/CSS structure, and deploying live websites to the web.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+      <h2 class="section-title">1st-Year Engineering Roadmap</h2>
+      <p class="section-desc">Milestones I am working toward this academic year.</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-tag">Milestone 01 • Completed</span>
+          <h3>Launch First Public Portfolio</h3>
+          <p>Built and deployed my first personal website using GitHub and Vercel.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Milestone 02 • In Progress</span>
+          <h3>Master C Fundamentals</h3>
+          <p>Solve logic challenges and build console-based mini programs in C.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Milestone 03 • Up Next</span>
+          <h3>IIoT &amp; Hardware Basics</h3>
+          <p>Explore microcontrollers, sensors, and how software interacts with physical devices.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Milestone 04 • Goal</span>
+          <h3>First Hackathon / Team Project</h3>
+          <p>Collaborate with fellow SVPCET students to build a working prototype.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-desc">Open to learning opportunities, study groups, and connecting with fellow engineers.</p>
+      <div class="contact-card">
+        <div class="contact-links">
+          <a href="mailto:hatwaryash15@gmail.com" class="btn btn-primary">Email: hatwaryash15@gmail.com</a>
+          <button type="button" class="btn btn-secondary" id="copyEmailBtn">Copy Email</button>
+          <a href="https://github.com/Yashhatwar18" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (@Yashhatwar18)</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+        </div>
+        <div class="toast" id="toastMsg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Yash Hatwar • Built from scratch &amp; deployed on Vercel
+  </footer>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle with saved preference
+    const toggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      toggleBtn.textContent = 'Light Mode';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+        toggleBtn.textContent = 'Dark Mode';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+        toggleBtn.textContent = 'Light Mode';
+      }
+    });
+
+    // Copy email helper
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const toastMsg = document.getElementById('toastMsg');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('hatwaryash15@gmail.com').then(() => {
+        toastMsg.textContent = 'Copied hatwaryash15@gmail.com to clipboard!';
+        setTimeout(() => { toastMsg.textContent = ''; }, 3000);
+      });
+    });
+  </script>
+</body>
+</html>
